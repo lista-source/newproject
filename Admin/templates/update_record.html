@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title> Update Student</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4>Update Student Record</h4>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+                {%  if students.image %}
+                <div class="mb-3">
+                    <label class="form-label">Current image</label>
+                    <img src="{{ students.image.url }}" alt="" width="60" height="60" class="rounded">
+                </div>
+                {% endif%}
+                <div class="mb-3">
+                    <label class="form-label">Change image</label>
+                    <input type="file" name="image" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Student Name</label>
+                    <input type="text" name="name" class="form-control" value="{{ students.name }}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Course</label>
+                    <input type="text" name="course" class="form-control" value="{{ students.course}}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Age</label>
+                    <input type="number" name="age" class="form-control" value="{{ students.age }}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Course</label>
+                    <input type="email" name="email" class="form-control" value="{{ students.email}}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Age</label>
+                    <input type="date" name="date" class="form-control" value="{{ students.date }}">
+                </div>
+
+                <button type="submit" class="btn btn-success">Save Student</button>
+                <a href="" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
