@@ -21,10 +21,11 @@ from Admin import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.index, name='index'),
+    path('index/', views.index, name='index'),
     path('addrecord/',views.add_record, name='add_record'),
     path('update_record/<int:id>/', views.update_record, name='update_record'),
     path('delete/<int:id>/', views.delete_record, name='delete_record'),
-    path('sign_up/',views.signup_view,name='sign_up'),
+    path('',views.sign_up,name='sign_up'),
     path('login/',views.log_in,name='log_in'),
+    path('logout/',views.log_out,name='log_out'),
 ]

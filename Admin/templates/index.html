@@ -20,6 +20,14 @@
             <a href="#">Manage Records</a>
             <a href="#">Reports</a>
             <a href="#">Settings</a>
+
+            {% if user.is_authenticated %}
+            <a href="{% url 'log_out' %}" class="btn btn-danger">Logout</a>
+
+            {% else %}
+            <a href="{% url 'log_in' %}" class="btn btn-primary">Login</a>
+
+            {% endif %}
         </div>
 
         <!-- Main content -->

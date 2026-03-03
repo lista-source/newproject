@@ -55,7 +55,7 @@ def delete_record(request, id):
 
     return redirect('index')
 
-def signup_view(request):
+def sign_up(request):
     if request.method == "POST":
         username = request.POST.get('username')
         email = request.POST.get('email')
@@ -63,7 +63,7 @@ def signup_view(request):
 
         if User.objects.filter(username=username).exists():
             messages.error(request, 'Username already exists')
-            return redirect('signup_view')
+            return redirect('sign_up')
         user = User.objects.create_user(username=username,
                                         email=email,
                                         password=password
@@ -73,4 +73,20 @@ def signup_view(request):
 
     return render(request, 'sign_up.html')
 def log_in(request):
+    if request.method == "POST":
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+        user = authenticate(request, username=username, password=password)
+        # it exists in the database
+
+        if user is not None:
+            login(request, user)
+            return redirect('index')
+        else:
+            messages.error(request, 'Invalid username or password.')
+            return redirect('log_in')
     return render(request, 'log_in.html')
+
+def log_out(request):
+    logout(request)
+    return redirect('log_in')
