@@ -3,7 +3,9 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.shortcuts import render, redirect,get_object_or_404
 from django.contrib.auth import authenticate,login,logout
-from Admin.models import Student
+from django_daraja.mpesa.core import MpesaClient
+
+from Admin.models import Student, Payment
 
 
 # Create your views here. func
@@ -90,3 +92,29 @@ def log_in(request):
 def log_out(request):
     logout(request)
     return redirect('log_in')
+def payment(request, id):
+    student = get_object_or_404(Student, id=id)
+    if request.method == "POST":
+        phone = request.POST.get('phone')
+        amount = request.POST.get('amount')
+        if not phone or not amount:
+            messages.error(request, 'All fields are required.')
+            return render(request, 'payment.html', {'student': student})
+        try:
+            client =MpesaClient()
+            response = client.stk_push(
+                phone,int(amount),'eMobilis',
+                'Payment for fee',
+                'https://example.com/callback/'
+            ).json()
+            Payment.objects.create(
+                user=request.user,
+                phone=phone,
+                amount=amount,
+                checkout_request_id=response.get('checkout_request_id',''),
+                status='pending')
+            messages.success(request, 'STK PUSH SENT!Check your phone.')
+        except Exception:
+            messages.error(request, 'Payment failed.')
+
+    return render(request, 'payment.html')
