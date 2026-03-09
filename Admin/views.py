@@ -92,6 +92,7 @@ def log_in(request):
 def log_out(request):
     logout(request)
     return redirect('log_in')
+
 def payment(request, id):
     student = get_object_or_404(Student, id=id)
     if request.method == "POST":
